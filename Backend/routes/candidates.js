@@ -36,17 +36,22 @@ router.post("/", upload.single("resume"), async (req, res) => {
     },
   });
 
-  // Call AI service
-  const ai = await axios.post("http://localhost:8000/infer", {
-    resume_text: resumeText,
-    structured: {
-      tenure_months: 24,
-      role_changes: 2,
-      skills: parsed.skills,
-    }
-  });
+  // Call AI service (Optional / Graceful Fallback)
+  try {
+    const ai = await axios.post("http://localhost:8000/infer", {
+      resume_text: resumeText,
+      structured: {
+        tenure_months: 24,
+        role_changes: 2,
+        skills: parsed.skills,
+      }
+    });
+    candidate.traits = ai.data.traits;
+  } catch (err) {
+    console.warn("AI Service unavailable, skipping traits analysis:", err.message);
+    // Optional: Add default/placeholder traits if needed
+  }
 
-  candidate.traits = ai.data.traits;
   await candidate.save();
 
   res.status(201).json(candidate);

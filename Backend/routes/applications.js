@@ -6,7 +6,8 @@ const router = express.Router();
 // Get applications for a job
 router.get("/", async (req, res) => {
   const { jobId } = req.query;
-  const apps = await Application.find({ jobId }).populate("candidateId");
+  const filter = jobId ? { jobId } : {};
+  const apps = await Application.find(filter).populate("candidateId");
   res.json(apps.map(app => ({
     _id: app._id,
     candidateName: `${app.candidateId.firstName} ${app.candidateId.lastName}`,
