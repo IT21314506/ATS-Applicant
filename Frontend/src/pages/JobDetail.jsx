@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import CandidateForm from "./CandidateForm"; // Assuming we embed it or link to it
 // For now, let's embed the form or a placeholder
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTrigger } from "../components/ui/dialog"; // We haven't created Dialog yet, used simpler approach now
+// import { Dialog, DialogContent, DialogTrigger } from "../components/ui/dialog";
 
 export default function JobDetail() {
   const { id } = useParams();
