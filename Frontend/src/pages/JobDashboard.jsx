@@ -2,9 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 export default function JobDashboard() {
-  const { data: jobs } = useQuery(["jobs"], async () => {
-    const res = await fetch("/api/jobs");
-    return res.json();
+  const { data: jobs } = useQuery({
+    queryKey: ["jobs"],
+    queryFn: async () => {
+      const res = await fetch("/api/jobs");
+      return res.json();
+    }
   });
 
   if (!jobs) return <p>Loading...</p>;

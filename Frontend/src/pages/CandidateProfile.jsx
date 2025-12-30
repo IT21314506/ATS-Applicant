@@ -3,9 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 
 export default function CandidateProfile() {
   const { id } = useParams();
-  const { data: candidate } = useQuery(["candidate", id], async () => {
-    const res = await fetch(`/api/candidates/${id}`);
-    return res.json();
+  const { data: candidate } = useQuery({
+    queryKey: ["candidate", id],
+    queryFn: async () => {
+      const res = await fetch(`/api/candidates/${id}`);
+      return res.json();
+    }
   });
 
   if (!candidate) return <p>Loading...</p>;

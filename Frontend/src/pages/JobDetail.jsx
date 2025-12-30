@@ -5,14 +5,20 @@ import ApplicationBoard from "./ApplicationBoard";
 export default function JobDetail() {
   const { id } = useParams();
 
-  const { data: job } = useQuery(["job", id], async () => {
-    const res = await fetch(`/api/jobs/${id}`);
-    return res.json();
+  const { data: job } = useQuery({
+    queryKey: ["job", id],
+    queryFn: async () => {
+      const res = await fetch(`/api/jobs/${id}`);
+      return res.json();
+    }
   });
 
-  const { data: applications } = useQuery(["applications", id], async () => {
-    const res = await fetch(`/api/applications?jobId=${id}`);
-    return res.json();
+  const { data: applications } = useQuery({
+    queryKey: ["applications", id],
+    queryFn: async () => {
+      const res = await fetch(`/api/applications?jobId=${id}`);
+      return res.json();
+    }
   });
 
   if (!job) return <p>Loading job...</p>;
